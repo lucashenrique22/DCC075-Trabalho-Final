@@ -21,9 +21,9 @@ um ambiente real, com escopo e autorização documentados.
 ## Status do projeto
 
 - [x] Estrutura do repositório e Docker Compose com Keycloak
-- [ ] Realm do Keycloak (clients, roles, usuários)
-- [ ] Resource API com RBAC
-- [ ] Client app (Authorization Code + PKCE)
+- [x] Realm do Keycloak (clients, roles, usuários)
+- [x] Resource API com RBAC
+- [x] Client app (Authorization Code + PKCE)
 - [ ] Ataque 1: ausência de `state` (CSRF no login)
 - [ ] Ataque 2: `redirect_uri` permissivo (roubo de authorization code)
 - [ ] Ataque 3: vazamento de token
