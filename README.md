@@ -24,7 +24,7 @@ um ambiente real, com escopo e autorização documentados.
 - [x] Realm do Keycloak (clients, roles, usuários)
 - [x] Resource API com RBAC
 - [x] Client app (Authorization Code + PKCE)
-- [ ] Ataque 1: ausência de `state` (CSRF no login)
+- [x] Ataque 1: ausência de `state` (CSRF no login)
 - [ ] Ataque 2: `redirect_uri` permissivo (roubo de authorization code)
 - [ ] Ataque 3: vazamento de token
 - [ ] Ataque 4: escopos excessivos

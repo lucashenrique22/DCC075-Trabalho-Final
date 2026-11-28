@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Resultado da captura</h1>
+{% if ok %}
+<p class="ok"><strong>Tokens obtidos com sucesso.</strong></p>
+<p>Escopos concedidos: <code>{{ scope }}</code></p>
+<pre>{{ token }}</pre>
+<p><a href="/replay?token={{ token }}">Testar este token contra a resource-api</a></p>
+{% else %}
+<p class="bad"><strong>Falhou:</strong> {{ detail }}</p>
+{% endif %}
+<p><a href="/">Voltar ao painel</a></p>
+{% endblock %}

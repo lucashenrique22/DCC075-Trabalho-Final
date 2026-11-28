@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Painel do atacante</h1>
+<p>Este servidor coleta o que os ataques capturam. Nada aqui é enviado a terceiros; tudo fica
+    em memória, só para a demonstração.</p>
+<ul>
+    <li><a href="/redirect-uri">Gerar link para o ataque de <code>redirect_uri</code> permissivo</a></li>
+    <li>Receptor de XSS: <code>GET {{ base }}/collect?data=...</code> (chamado pelo payload injetado em
+        <code>/search</code>)</li>
+    <li><a href="/replay">Reutilizar um token roubado contra a API</a> ({{ api_url }})</li>
+</ul>
+
+<h2>Capturado até agora</h2>
+{% if loot %}
+<form method="post" action="/loot/clear"><button type="submit">Limpar</button></form>
+<table>
+    <tr>
+        <th>Hora</th>
+        <th>Tipo</th>
+        <th>Detalhes</th>
+    </tr>
+    {% for item in loot %}
+    <tr>
+        <td>{{ item.time }}</td>
+        <td>{{ item.kind }}</td>
+        <td>
+            <pre>{{ item | tojson(indent=2) }}</pre>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p><em>Nada capturado ainda.</em></p>
+{% endif %}
+{% endblock %}

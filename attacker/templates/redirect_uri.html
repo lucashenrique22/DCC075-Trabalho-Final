@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Ataque: <code>redirect_uri</code> permissivo</h1>
+<p>O client <code>webapp-vulnerable</code> aceita qualquer <code>redirect_uri</code> que comece
+    com <code>http://localhost:</code> e não exige PKCE. O link abaixo usa
+    <code>{{ my_base }}/steal/code</code> como <code>redirect_uri</code>, em vez do legítimo
+    (<code>localhost:5000/callback</code>).
+</p>
+<p><strong>Envie este link para a vítima</strong> (ex.: "veja essa nota engraçada"). Se ela já
+    tiver sessão ativa no Keycloak, nenhuma senha é pedida de novo (SSO):</p>
+<pre>{{ evil_url }}</pre>
+<p>Para testar você mesmo: abra o link acima nesta mesma aba (logado como alice ou bob) e observe
+    o resultado em <code>/steal/code</code>.</p>
+{% endblock %}

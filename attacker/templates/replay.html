@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Reutilização do token roubado</h1>
+{% if results %}
+<table>
+    <tr>
+        <th>Requisição</th>
+        <th>Status</th>
+        <th>Corpo</th>
+    </tr>
+    {% for method, path, status, body in results %}
+    <tr>
+        <td>{{ method }} {{ path }}</td>
+        <td class="{{ 'ok' if status in (200,201) else 'bad' }}">{{ status }}</td>
+        <td>
+            <pre>{{ body }}</pre>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Informe um token: <code>/replay?token=...</code></p>
+{% endif %}
+<p><a href="/">Voltar ao painel</a></p>
+{% endblock %}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Servidor do atacante{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 0 auto; padding: 0 1rem 3rem; color: #eee; background: #1a1210; }
+    .banner { background: #b3261e; color: #fff; padding: .6rem 1rem; margin: 0 -1rem 1rem; }
+    a { color: #ffb4a8; }
+    pre { background: #2a1e1b; color: #eee; padding: 1rem; overflow-x: auto; border-radius: 6px; }
+    code { background: #2a1e1b; padding: 0 .25rem; border-radius: 3px; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border-bottom: 1px solid #442; text-align: left; padding: .4rem; font-size: .9rem; }
+    .ok { color: #6dcf6d; } .bad { color: #ff8a80; }
+    nav a { margin-right: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="banner">🎭 Servidor do atacante (mallory) — uso exclusivamente didático</div>
+  <nav><a href="/">Painel</a> <a href="/redirect-uri">Ataque: redirect_uri</a></nav>
+  {% block content %}{% endblock %}
+</body>
+</html>
