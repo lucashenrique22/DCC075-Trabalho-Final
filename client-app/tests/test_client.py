@@ -101,6 +101,16 @@ class SecureMode(unittest.TestCase):
         self.assertNotIn(payload, r.get_data(as_text=True))   # veio escapado, não executa
         self.assertIn("Content-Security-Policy", r.headers)
 
+    def test_cookie_sem_token_e_com_flags(self):
+        params = start_login(self.c)
+        state, nonce = params["state"][0], params["nonce"][0]
+        with patch("app.requests.post", return_value=self.fake_token_exchange(nonce)):
+            resp = self.c.get(f"/callback?code=abc123&state={state}")
+        cookie_header = resp.headers.get("Set-Cookie", "")
+        self.assertNotIn("token-de-teste", cookie_header)  # o cookie só leva um id opaco (sid)
+        self.assertIn("HttpOnly", cookie_header)
+        self.assertIn("SameSite=Lax", cookie_header)
+
     # ---- Ataque 4 (docs/07): escopo mínimo + step-up -----------------------
 
     def test_step_up_de_escopo(self):
