@@ -47,7 +47,7 @@ services:
       KEYCLOAK_PUBLIC_URL: http://localhost:${KEYCLOAK_PORT:-8080}
       KEYCLOAK_INTERNAL_URL: http://keycloak:8080
       API_URL: http://resource-api:5001
-      ATTACKER_BASE_URL: http://localhost:6666
+      ATTACKER_BASE_URL: http://localhost:7777
     ports:
-      - "6666:6666"
+      - "7777:6666"
   
