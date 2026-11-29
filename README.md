@@ -30,9 +30,9 @@ um ambiente real, com escopo e autorização documentados.
 - [x] Ataque 4: escopos excessivos
 - [x] Correções de cada ataque (modo `secure`)
 - [x] Testes automatizados (`client-app/tests`, `resource-api/tests`, `tests/test_attacker.py`)
-- [ ] Capturas Burp Suite / Wireshark dos 4 ataques (evidência para o relatório)
-- [ ] Teste em ambiente real (`docs/ambiente-real.md`)
-- [ ] Slides da apresentação
+- [x] Capturas Burp Suite / Wireshark dos 4 ataques (evidência para o relatório) — ver [`docs/evidencias/`](docs/evidencias/)
+- [x] Teste em ambiente real (`docs/ambiente-real.md`)
+- [x] Slides da apresentação — ver [`apresentacao/`](apresentacao/)
 
 ## Arquitetura
 
@@ -40,7 +40,7 @@ um ambiente real, com escopo e autorização documentados.
  Navegador ──► client-app (Flask :5000) ──► Keycloak (:8080)
                     │                            ▲
                     └──► resource-api (Flask :5001, valida JWT + RBAC)
- attacker (Flask :6666) ── servidor controlado pelo atacante (demonstrações)
+ attacker (Flask :7777→6666) ── servidor controlado pelo atacante (demonstrações)
 ```
 
 | Componente | Porta | Função |
@@ -48,7 +48,7 @@ um ambiente real, com escopo e autorização documentados.
 | Keycloak | 8080 | Identity Provider (realm `seminario`) |
 | client-app | 5000 | Aplicação web, Authorization Code + PKCE |
 | resource-api | 5001 | API protegida, autorização por role/escopo |
-| attacker | 6666 | Simula o servidor malicioso |
+| attacker | 7777 (host) → 6666 (container) | Simula o servidor malicioso |
 
 Detalhes do realm (usuários, clients, escopos): [`docs/01-keycloak-realm.md`](docs/01-keycloak-realm.md)
 
