@@ -23,14 +23,16 @@ um ambiente real, com escopo e autorização documentados.
 - [x] Estrutura do repositório e Docker Compose com Keycloak
 - [x] Realm do Keycloak (clients, roles, usuários)
 - [x] Resource API com RBAC
-- [x] Client app (Authorization Code + PKCE)
+- [x] Client app (Authorization Code + PKCE, modos `vulnerable` e `secure`)
 - [x] Ataque 1: ausência de `state` (CSRF no login)
-- [ ] Ataque 2: `redirect_uri` permissivo (roubo de authorization code)
-- [ ] Ataque 3: vazamento de token
-- [ ] Ataque 4: escopos excessivos
-- [ ] Correções de cada ataque (modo `secure`)
-- [ ] Teste em ambiente real
-- [ ] Capturas Burp Suite / Wireshark
+- [x] Ataque 2: `redirect_uri` permissivo (roubo de authorization code)
+- [x] Ataque 3: vazamento de token (XSS + cookie sem `HttpOnly`)
+- [x] Ataque 4: escopos excessivos
+- [x] Correções de cada ataque (modo `secure`)
+- [x] Testes automatizados (`client-app/tests`, `resource-api/tests`, `tests/test_attacker.py`)
+- [ ] Capturas Burp Suite / Wireshark dos 4 ataques (evidência para o relatório)
+- [ ] Teste em ambiente real (`docs/ambiente-real.md`)
+- [ ] Slides da apresentação
 
 ## Arquitetura
 
@@ -71,11 +73,35 @@ _As seções abaixo serão preenchidas conforme o projeto evolui._
 
 ## Reprodução dos ataques
 
-_(em construção)_
+Cada ataque tem um documento próprio com a explicação da falha, o passo a passo de
+reprodução (Burp Suite / navegador) e a correção aplicada no modo `secure`:
+
+| Ataque | Falha explorada | Documento |
+|---|---|---|
+| 1 | Ausência de `state` → login CSRF / session injection | [`docs/04-ataque-ausencia-state.md`](docs/04-ataque-ausencia-state.md) |
+| 2 | `redirect_uri` permissivo → roubo do authorization code | [`docs/05-ataque-redirect-uri.md`](docs/05-ataque-redirect-uri.md) |
+| 3 | XSS refletido + cookie sem `HttpOnly` → vazamento de token | [`docs/06-ataque-vazamento-token.md`](docs/06-ataque-vazamento-token.md) |
+| 4 | Escopos excessivos → amplifica o estrago de qualquer token roubado | [`docs/07-ataque-escopos-excessivos.md`](docs/07-ataque-escopos-excessivos.md) |
+
+Todos os quatro são reproduzíveis localmente, com `docker compose up -d` e o `client-app`
+em `APP_MODE=vulnerable`. As capturas de Burp Suite / Wireshark que ilustram cada um ainda
+precisam ser geradas e anexadas ao relatório.
 
 ## Correções aplicadas
 
-_(em construção)_
+Todas no modo `APP_MODE=secure` do `client-app` (e no client `webapp-secure` do Keycloak),
+lado a lado com cada falha no modo `vulnerable` — veja a seção "Correção" de cada documento
+em `docs/04` a `docs/07`:
+
+- **`state`** aleatório, validado em tempo constante e de uso único (invalida replay).
+- **PKCE `S256`** obrigatório + `redirect_uri` exato (sem wildcard) no client Keycloak.
+- **XSS**: autoescape do Jinja + `Content-Security-Policy`; tokens nunca saem do servidor
+  (sessão guardada em um dicionário no backend, o cookie carrega só um id opaco).
+- **Escopos mínimos** por padrão, com *step-up* sob demanda para `api:write` / `api:admin`.
+- **Defesa em profundidade na API**: cada endpoint exige escopo **e** role, então um token
+  com escopo de mais não basta sem a role correspondente no usuário.
+
+Cobertura automatizada: `client-app/tests/test_client.py` (7 testes, um grupo por ataque).
 
 ## Teste em ambiente real
 
