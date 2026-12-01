@@ -32,7 +32,7 @@ um ambiente real, com escopo e autorização documentados.
 - [x] Testes automatizados (`client-app/tests`, `resource-api/tests`, `tests/test_attacker.py`)
 - [x] Capturas Burp Suite / Wireshark dos 4 ataques (evidência para o relatório) — ver [`docs/evidencias/`](docs/evidencias/)
 - [x] Teste em ambiente real (`docs/ambiente-real.md`)
-- [x] Slides da apresentação — ver [`apresentacao/`](apresentacao/)
+- [x] Slides da apresentação — ver [`docs/apresentacao/`](docs/apresentacao/)
 
 ## Arquitetura
 
@@ -105,7 +105,18 @@ Cobertura automatizada: `client-app/tests/test_client.py` (7 testes, um grupo po
 
 ## Teste em ambiente real
 
-_(em construção, ver `docs/ambiente-real.md`)_
+Como não é permitido atacar a implementação de um serviço de terceiros sem
+autorização, o teste foi conduzido de forma **observacional** sobre o **Google
+OAuth 2.0 Playground**, ambiente oficial da Google para explorar fluxos
+OAuth2/OIDC reais, usando apenas uma conta de teste do grupo.
+
+Inspecionando a requisição de autorização real (DevTools → Network), confirmou-se
+que a Google registra e exige um `redirect_uri` **exato**, sem curinga — justamente
+o controle que o modo `vulnerable` relaxa. Por ser um cliente confidencial, o
+Playground autentica-se por *client secret* e não usa PKCE na requisição; o PKCE é
+exigência documentada da Google para clientes públicos.
+
+Detalhes e evidência: [`docs/ambiente-real.md`](docs/ambiente-real.md).
 
 ## Referências
 
